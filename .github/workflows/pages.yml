@@ -1,0 +1,36 @@
+name: Pubblica Studio Facile di Rosa
+on:
+ push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Scarica il pacchetto dell'app
+        run: |
+          curl -fL "https://muse.ai/files/1118300228040703/4544803109106838/vbj6pvbe5jp5bj2e7g8gce68/studio-rosa-github.zip" -o app.zip
+          mkdir -p site
+          unzip -q app.zip -d site
+          ls site | head
+      - name: Configura Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Carica artefatto Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
