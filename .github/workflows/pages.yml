@@ -1,8 +1,8 @@
 name: Pubblica Studio Facile di Rosa
-on:
+"on":
  push:
-    branches: [main]
-  workflow_dispatch:
+  branches: [main]
+ workflow_dispatch:
 permissions:
   contents: read
   pages: write
@@ -17,7 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Scarica il pacchetto dell'app
+        - name: Scarica il pacchetto dell'app
         run: |
           curl -fL "https://muse.ai/files/1118300228040703/4544803109106838/vbj6pvbe5jp5bj2e7g8gce68/studio-rosa-github.zip" -o app.zip
           mkdir -p site
